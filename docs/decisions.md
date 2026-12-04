@@ -1,3 +1,5 @@
+# Decisions 
+
 **D-001** SonarQube Standard Experience rather than MQR mode. New SonarQube instances are assigned to MQR by default, which allocate a seperate severity per software quality, so one issue can have multiple severities at once. Standard gives only one type and severity per issue. The other 3 analyzers (PMD, Checkstyle and SpotBugs) all give only one severity per finding, so choosing the Standard Experience made more sense and keeps the analyzers consistent.
 
 **D-002** four-level common severity scale. Blocker 4, major 3, minor 2, info 1. The ceiling is set by Checkstyle, which only has three usable levels, so a finer scale would be invented precision. Thresholds: baseline floor 3, strict 2, loose 4.
