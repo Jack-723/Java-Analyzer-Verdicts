@@ -1,0 +1,46 @@
+# Common severity scale (D-002): blocker 4, major 3, minor 2, info 1.
+thresholds:
+  baseline: 3   # fail on major and above
+  strict: 2     # fail on minor and above
+  loose: 4      # fail on blocker only
+
+pmd:
+  # WARNING: PMD priority is INVERTED. 1 = most severe, 5 = least severe.
+  # Mapping straight across would treat PMD's worst findings as its mildest.
+  # PMD has 5 levels, the common scale has 4, so 4 and 5 both collapse to info.
+  # Note: XML attributes parse as strings, so convert before lookup (int(priority)).
+  1: 4  # blocker
+  2: 3  # major
+  3: 2  # minor
+  4: 1  # info
+  5: 1  # info
+
+spotbugs:
+  # WARNING: use `rank`, NOT `priority`.
+  # `priority` (1-3) is SpotBugs' CONFIDENCE that the finding is real.
+  # `rank` (1-20) is severity, and is INVERTED: 1 = worst, 20 = mildest.
+  # Bands are SpotBugs' own naming.
+  rank_bands:
+    - rank_from: 1
+      rank_to: 4
+      severity: 4      # "scariest"   -> blocker
+    - rank_from: 5
+      rank_to: 9
+      severity: 3      # "scary"      -> major
+    - rank_from: 10
+      rank_to: 14
+      severity: 2      # "troubling"  -> minor
+    - rank_from: 15
+      rank_to: 20
+      severity: 1      # "of concern" -> info
+
+
+checkstyle: {}
+  # TODO: blocked on the ruleset decision (google_checks vs sun_checks vs custom).
+  # Both stock configs emit a single flat severity: google_checks marks everything
+  # "warning", sun_checks marks everything "error". A severity floor applied to
+  # either degenerates into "did it report anything at all".
+
+sonarqube: {}
+  # TODO: blocked on the 15 December SonarQube run.
+  # Standard Experience mode per D-001, so one severity per finding.
