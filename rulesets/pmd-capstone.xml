@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleset name="capstone-pmd"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>PMD quickstart with harness-artefact rules excluded (D-007, D-008).</description>
+  <rule ref="rulesets/java/quickstart.xml">
+    <exclude name="NoPackage"/>
+  </rule>
+</ruleset>
