@@ -1,0 +1,26 @@
+# Analyser versions and invocation. All installed via Homebrew on macOS.
+# Verified 4 December 2026.
+
+java:
+  version: "27.0.1.1"   # openjdk, installed as a Homebrew dependency
+
+pmd:
+  version: "7.30.0"
+  ruleset: "rulesets/pmd-capstone.xml"
+  format: xml
+
+checkstyle:
+  version: "14.5.0"
+  config: "rulesets/checkstyle-capstone.xml"   # D-009
+  format: xml
+
+spotbugs:
+  version: "4.10.5"
+  confidence_threshold: low     # D-006
+  effort: default               # D-010
+  format: xml
+  # Reads bytecode, so classes must be compiled with javac first (D-004).
+
+sonarqube:
+  version: null         # TODO: pending the 15 December run
+  mode: standard        # Standard Experience, not MQR (D-001)
