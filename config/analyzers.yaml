@@ -22,5 +22,9 @@ spotbugs:
   # Reads bytecode, so classes must be compiled with javac first (D-004).
 
 sonarqube:
-  version: null         # TODO: pending the 15 December run
-  mode: standard        # Standard Experience, not MQR (D-001)
+  version: "26.12.0.136340"     # Community Build, Docker image sonarqube:community
+  image_digest: "sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6"
+  mode: standard                # Standard Experience, not MQR (D-001)
+  quality_profile: Sonar way core
+  scanner_version: "8.5.0.16571"         
+  format: null                  # TODO: pending the 15 December run
