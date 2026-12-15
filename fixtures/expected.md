@@ -160,6 +160,49 @@ only under `-low`. This is the first finding in the fixture set where
 the flag changes the output, and it supersedes the uncommitted
 Junk.java exploration as the evidence for D-006.
 
+## NaNEquality.java
+
+Deliberate defect: a value compared against `Double.NaN` with `==`,
+which IEEE 754 defines as always false, so the method can never return
+true.
+
+| analyser | predicted | observed |
+|---|---|---|
+| PMD | ComparisonWithNaN, priority 3 | |
+| Checkstyle | nothing | |
+| SpotBugs | FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER, CORRECTNESS, rank unknown | |
+| SonarQube | `java:S9147`, Bug, Critical | |
+
+PMD is expected to report ComparisonWithNaN because quickstart.xml
+includes that rule and it detects comparisons against `Double.NaN`.
+Checkstyle is expected to report nothing, because the google_checks
+configuration inspects code shape and style rather than performing
+semantic analysis, which is consistent with its silence on five of the
+six fixtures above. SpotBugs is expected to report
+FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER in the Correctness category, because
+`value == Double.NaN` is always false; the rank is not predicted.
+SonarQube is expected to report `java:S9147`.
+
+Active in Sonar way core: yes, as BUG at CRITICAL, confirmed against
+rulesets/sonar-way-core-2026-12-14.xml before the prediction was
+written. The SonarQube row is therefore not a prediction in the same
+sense as the others and should not be counted as one.
+
+Provenance of the predictions above: the Checkstyle reasoning was
+written from the behaviour already observed in this fixture set. The
+PMD rule name and its default priority, and the SpotBugs detector name,
+were looked up rather than recalled. The SpotBugs entry was corrected
+once before being recorded: the first version named
+FE_FLOATING_POINT_EQUALITY, which concerns the unreliability of exact
+equality on floating-point values, a different defect from NaN being
+unordered. The correction is recorded rather than silently applied.
+
+Purpose: this is the only fixture whose SonarQube finding is active in
+the profile, so it is the only one that exercises the SonarQube parser
+on a real finding. It is also the only fixture that reaches SonarQube's
+Critical severity, which is the level with no direct counterpart on the
+common scale, so it exercises the mapping decision as well.
+
 ## WontCompile.java
 
 Does not compile. Exercises the compile gate in D-004 rather than any
@@ -195,7 +238,21 @@ bytecode the way SpotBugs skipped it. SonarQube parses Java source
 with ECJ rather than reading bytecode, and `sonar.java.binaries` was
 supplied for the five classes that did compile.
 
-Predicted: [TO FILL, before reading the results]
+Predicted: SonarQube analyses the file despite the compilation error,
+because the source is syntactically valid Java and ECJ parses it
+without needing bytecode. The assignment of a String to an int
+prevents compilation but not parsing, so the unused local variable
+`count` should still be visible from the source structure. The
+predicted finding is `java:S1481` (Unused local variables should be
+removed), a Code Smell. The prediction rests on the distinction
+between parsing and type checking, not on an assumption that every
+indexed file must produce bytecode.
+
+Active in Sonar way core: no. `java:S1481` is absent from the profile
+export, checked after the prediction was written. The prediction's two
+claims come apart here: whether SonarQube analyses a non-compiling file
+is still open and is what the run tests, but the specific finding
+cannot appear regardless of the answer.
 
 Observed: [15 December]
 
