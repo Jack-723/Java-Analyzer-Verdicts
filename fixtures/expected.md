@@ -6,12 +6,27 @@ reason recorded rather than the expectation quietly amended.
 
 Analysers: PMD 7.30.0 (rulesets/pmd-capstone.xml), Checkstyle 14.5.0
 (rulesets/checkstyle-capstone.xml), SpotBugs 4.10.5 (-low, default
-effort).
+effort), SonarQube Community Build 26.12.0.136340 (Standard
+Experience, Sonar way core profile, SonarScanner CLI 8.5.0.16571).
 
-Observed columns recorded 8 December 2026. Predictions were written
-before each run and are left unedited. Fourteen of fifteen
-analyser-level predictions matched; the one miss is explained under
-BrokenNullCheck.java.
+Observed columns for PMD, Checkstyle and SpotBugs were recorded on
+8 December 2026. Predictions were written before each run and are left
+unedited. Fourteen of fifteen analyser-level predictions matched; the
+one miss is explained under BrokenNullCheck.java.
+
+SonarQube predictions were written on 14 December 2026 and its
+observed column was filled on 15 December 2026. The SonarQube scan
+itself was run on 13 December while proving the installation, so the
+analysis existed before the predictions did. The results were not
+opened until after the predictions were written. This ordering is
+recorded here rather than smoothed over.
+
+Whether each predicted SonarQube rule is active in the quality profile
+was checked on 14 December by exporting the profile from the running
+instance to rulesets/sonar-way-core-2026-12-14.xml. The profile
+activates 263 of 780 available rules. None of the three predicted rule
+keys is among them. The per-fixture lines below record this; the
+predictions are left as written.
 
 ## EmptyCatch.java
 
@@ -22,6 +37,16 @@ Deliberate defect: a catch block with no body.
 | PMD | EmptyCatchBlock | EmptyCatchBlock, line 6, `priority="3"` |
 | Checkstyle | EmptyCatchBlockCheck | EmptyCatchBlockCheck, line 6, `severity="warning"` |
 | SpotBugs | nothing | nothing |
+| SonarQube | `java:S1166`, Bug, Major | |
+
+SonarQube is expected to identify the empty catch block, as it
+silently ignores the NumberFormatException without logging,
+rethrowing, or handling it.
+
+Active in Sonar way core: no. `java:S1166` is absent from the profile
+export, so the rule cannot fire whatever the fixture contains. The rule
+page also gives its type as Code smell where the prediction said Bug,
+so the prediction is wrong on two counts rather than one.
 
 ## UnusedField.java
 
@@ -32,6 +57,14 @@ Deliberate defect: a private field that is never read.
 | PMD | UnusedPrivateField | UnusedPrivateField, line 3, `priority="3"` |
 | Checkstyle | nothing | nothing |
 | SpotBugs | URF_UNREAD_FIELD | URF_UNREAD_FIELD, `rank="18"`, `priority="2"` |
+| SonarQube | `java:S1068`, Code Smell, Major | |
+
+SonarQube is expected to identify the unused private field `counter`,
+which is initialized but never accessed or read anywhere in the class.
+
+Active in Sonar way core: no. `java:S1068` is absent from the profile
+export. Its rule page gives Code smell, Major, so the type and severity
+halves of the prediction were right and only the activation was wrong.
 
 ## Clean.java
 
@@ -42,6 +75,11 @@ No deliberate defects.
 | PMD | nothing | nothing |
 | Checkstyle | nothing | nothing |
 | SpotBugs | nothing | nothing |
+| SonarQube | nothing | |
+
+The class contains no deliberate defects, and its private field is
+properly initialized in the constructor and accessed through the
+`getName()` method.
 
 ## EqualsNull.java
 
@@ -52,6 +90,19 @@ Deliberate defect: equals called with a null argument.
 | PMD | EqualsNull, priority 1 | EqualsNull, line 4, `priority="1"` |
 | Checkstyle | nothing | nothing |
 | SpotBugs | EC_NULL_ARG, rank unknown | EC_NULL_ARG, `rank="9"`, `priority="2"`, CORRECTNESS |
+| SonarQube | uncertain; possibly `java:S2259` | |
+
+SonarQube is not confidently expected to identify the specific issue
+of passing null as an argument to `equals()`. However, it may report
+`java:S2259` if it identifies that the receiver `value` could itself
+be null when `equals()` is called. This would represent a potential
+null pointer dereference rather than the specific misuse of passing
+null to `equals()`. The prediction is therefore uncertain.
+
+Active in Sonar way core: no. `java:S2259` is absent from the profile
+export. The prediction was already hedged, but for the wrong reason:
+the doubt was about whether the rule would match this code, not about
+whether the rule was running at all.
 
 Purpose: produce a finding that maps to blocker (4), so a fixture
 exists that fails the loose threshold as well as baseline and strict.
@@ -72,6 +123,17 @@ the dereference is reached precisely when the value is null.
 | PMD | BrokenNullCheck, priority 2 | BrokenNullCheck, line 4, `priority="2"` |
 | Checkstyle | nothing | nothing |
 | SpotBugs | nothing | NP_ALWAYS_NULL `rank="5"` `priority="1"` CORRECTNESS, and NP_LOAD_OF_KNOWN_NULL_VALUE `rank="19"` `priority="3"` STYLE |
+| SonarQube | `java:S2259`, Bug, Blocker | |
+
+SonarQube is expected to identify the incorrect null check as a
+potential null pointer dereference. Because the condition uses the
+`||` operator, when `value` is null, the second condition is still
+evaluated, resulting in a call to `value.length()` on a null
+reference.
+
+Active in Sonar way core: no. `java:S2259` is absent from the profile
+export, so the confident prediction here fails for the same reason as
+the hedged one above.
 
 Purpose: produce a finding that maps to major (3), which fails
 baseline and strict but passes loose. With EqualsNull above, the three
@@ -123,6 +185,41 @@ compile. The assignment is syntactically valid and fails only type
 checking, which PMD does not perform, so PMD reports the variable as
 unused rather than as mistyped.
 
+### SonarQube without the gate
+
+Separately from what the gate does, what SonarQube does when handed a
+non-compiling file is independently testable, and the 13 December
+scanner log already answers part of it: the scanner indexed six files,
+not five, so the non-compiling class was not skipped for lack of
+bytecode the way SpotBugs skipped it. SonarQube parses Java source
+with ECJ rather than reading bytecode, and `sonar.java.binaries` was
+supplied for the five classes that did compile.
+
+Predicted: [TO FILL, before reading the results]
+
+Observed: [15 December]
+
+## SonarQube severity mapping
+
+SonarQube under Standard Experience emits five severities against the
+four-level common scale in D-002, so one pair must collapse. Lining
+them up, Blocker, Major, Minor and Info each have a direct
+counterpart and Critical is the surplus level, sitting in the middle
+rather than at the bottom as PMD's surplus does.
+
+Decision pending as its own entry in docs/decisions.md. The intended
+decision is that Critical maps to blocker (4), on the grounds that
+SonarSource defines Blocker and Critical both in terms of bugs and
+security flaws, while Major and Minor are both defined in terms of
+developer productivity and Info as neither. The seam in SonarSource's
+own vocabulary falls between Critical and Major, not between Blocker
+and Critical.
+
+This widens SonarQube's blocker band relative to PMD's, where only
+priority 1 maps to blocker. The asymmetry is retained deliberately:
+the study measures the tools as they behave rather than after forcing
+them into parity.
+
 ## Threshold coverage
 
 With the six fixtures above, each threshold in
@@ -140,4 +237,5 @@ disagreement between analysers.
 Clean.java passes under all analysers at all three thresholds.
 Checkstyle has no severity mapping yet, so its verdicts above are
 based on the presence or absence of findings and will need revisiting
-once that section of the mapping is filled in.
+once that section of the mapping is filled in. This section will need
+revisiting again once the SonarQube column is filled.
