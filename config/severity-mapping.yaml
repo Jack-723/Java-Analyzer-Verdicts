@@ -35,12 +35,50 @@ spotbugs:
       severity: 1      # "of concern" -> info
 
 
-checkstyle: {}
-  # TODO: blocked on the ruleset decision (google_checks vs sun_checks vs custom).
-  # Both stock configs emit a single flat severity: google_checks marks everything
-  # "warning", sun_checks marks everything "error". A severity floor applied to
-  # either degenerates into "did it report anything at all".
+checkstyle:
+  # Checkstyle has no per-rule severity. The config sets one level for every
+  # check at the Checker level, and rulesets/checkstyle-capstone.xml
+  # (google_checks) sets it to "warning". Every Checkstyle finding in this
+  # study therefore carries severity="warning".
+  # Verified against fixtures/runs/2026-12-16/checkstyle.xml.
+  #
+  # The map below translates Checkstyle's own native levels in order. Checkstyle
+  # defines four (ignore, info, warning, error); findings at "ignore" are
+  # suppressed and never reach the output, so three can appear. This is a
+  # translation of the tool's vocabulary, not a judgement about which checks
+  # matter, so no rule is reclassified by the researcher.
+  #
+  # Consequence, accepted deliberately: because every finding lands at minor (2),
+  # Checkstyle can only fail a class under the strict threshold (2). At baseline
+  # (3) and loose (4) it passes every class, including classes it has flagged.
+  # That is a property of stock google_checks under a severity gate and is
+  # reported as a result, not corrected.
+  #
+  # Note: the XML `severity` attribute parses as a string, so look it up directly.
+  info: 1     # info
+  warning: 2  # minor
+  error: 3    # major
 
-sonarqube: {}
-  # TODO: blocked on the 15 December SonarQube run.
-  # Standard Experience mode per D-001, so one severity per finding.
+
+sonarqube:
+  # Standard Experience (D-001) gives one type and one severity per issue, but
+  # SonarQube has five severity levels against the four of D-002. Critical is
+  # the surplus level and sits in the middle, so one seam has to be collapsed.
+  #
+  # Critical maps to blocker (4), not major (3). SonarSource defines Blocker and
+  # Critical in terms of bugs and security flaws, and Major and Minor in terms
+  # of developer productivity, so the break in their own definitions falls
+  # between Critical and Major rather than between Blocker and Critical.
+  #
+  # Info is listed for completeness but is not expected to occur: the active
+  # profile (Sonar way core, exported to rulesets/sonar-way-core-2026-12-14.xml)
+  # activates 263 of 780 rules and none of them is Info severity.
+  #
+  # Observed in fixtures/runs/2026-12-16/sonarqube.json: CRITICAL and MAJOR.
+  #
+  # Note: the API returns severity in upper case, unlike Checkstyle's lower case.
+  BLOCKER: 4   # blocker
+  CRITICAL: 4  # blocker
+  MAJOR: 3     # major
+  MINOR: 2     # minor
+  INFO: 1      # info
