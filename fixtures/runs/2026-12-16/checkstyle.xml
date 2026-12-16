@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="14.5.0">
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/NanEquality.java">
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/Clean.java">
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/UnusedField.java">
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/EmptyCatch.java">
+<error line="6" column="39" severity="warning" message="Empty catch block." source="com.puppycrawl.tools.checkstyle.checks.blocks.EmptyCatchBlockCheck"/>
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/BrokenNullCheck.java">
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/EqualsNull.java">
+</file>
+<file name="/Users/jacksamawi/IE-CAPSTONE/Java-Analyzer-Verdicts/fixtures/src/WontCompile.java">
+</file>
+</checkstyle>

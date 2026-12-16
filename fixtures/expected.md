@@ -160,7 +160,7 @@ only under `-low`. This is the first finding in the fixture set where
 the flag changes the output, and it supersedes the uncommitted
 Junk.java exploration as the evidence for D-006.
 
-## NaNEquality.java
+## NanEquality.java
 
 Deliberate defect: a value compared against `Double.NaN` with `==`,
 which IEEE 754 defines as always false, so the method can never return
@@ -227,6 +227,15 @@ PMD's finding is also unrelated to the reason the file fails to
 compile. The assignment is syntactically valid and fails only type
 checking, which PMD does not perform, so PMD reports the variable as
 unused rather than as mistyped.
+
+The fixture was originally named NaNEquality.java. Checkstyle reported
+AbbreviationAsWordInNameCheck against the class name on the 15 December
+run, a finding caused by the fixture's name rather than by the code
+under test. The file was renamed rather than excluding the check,
+because the check fires on genuine model output in the corpus and
+removing it would narrow Checkstyle's rule set to fix one filename. The
+15 December run is kept as the record of the finding that prompted
+this.
 
 ### SonarQube without the gate
 

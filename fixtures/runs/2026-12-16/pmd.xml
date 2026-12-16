@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.30.0" timestamp="2026-12-16T19:07:25.175">
+<file name="fixtures/src/BrokenNullCheck.java">
+<violation beginline="4" endline="4" begincolumn="29" endcolumn="43" rule="BrokenNullCheck" ruleset="Error Prone" class="BrokenNullCheck" method="hasText" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_errorprone.html#brokennullcheck" priority="2">
+Dereferencing the qualifier of this expression will throw a NullPointerException
+</violation>
+</file>
+<file name="fixtures/src/EmptyCatch.java">
+<violation beginline="6" endline="7" begincolumn="7" endcolumn="6" rule="EmptyCatchBlock" ruleset="Error Prone" class="EmptyCatch" method="run" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="fixtures/src/EqualsNull.java">
+<violation beginline="4" endline="4" begincolumn="12" endcolumn="30" rule="EqualsNull" ruleset="Error Prone" class="EqualsNull" method="check" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_errorprone.html#equalsnull" priority="1">
+Avoid using equals() to compare against null
+</violation>
+</file>
+<file name="fixtures/src/NanEquality.java">
+<violation beginline="4" endline="4" begincolumn="21" endcolumn="31" rule="ComparisonWithNaN" ruleset="Error Prone" class="NanEquality" method="isNaN" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_errorprone.html#comparisonwithnan" priority="3">
+Comparisons with NaN always return false
+</violation>
+</file>
+<file name="fixtures/src/UnusedField.java">
+<violation beginline="3" endline="3" begincolumn="15" endcolumn="22" rule="UnusedPrivateField" ruleset="Best Practices" class="UnusedField" variable="counter" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_bestpractices.html#unusedprivatefield" priority="3">
+Avoid unused private fields such as 'counter'.
+</violation>
+</file>
+<file name="fixtures/src/WontCompile.java">
+<violation beginline="4" endline="4" begincolumn="9" endcolumn="14" rule="UnusedLocalVariable" ruleset="Best Practices" class="WontCompile" method="run" variable="count" externalInfoUrl="https://docs.pmd-code.org/snapshot/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'count'.
+</violation>
+</file>
+</pmd>

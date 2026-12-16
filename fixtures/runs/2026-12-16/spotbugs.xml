@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.10.5" sequence="0" timestamp="1797437244007" analysisTimestamp="1797437247130" release="">
+  <Project projectName="">
+    <Jar>/tmp/sonarbuild2</Jar>
+  </Project>
+  <BugInstance type="NP_ALWAYS_NULL" priority="1" rank="5" abbrev="NP" category="CORRECTNESS" instanceHash="95c70d0ab73570310bf23135dcd9d198" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="476">
+    <ShortMessage>Null pointer dereference</ShortMessage>
+    <LongMessage>Null pointer dereference of ? in BrokenNullCheck.hasText(String)</LongMessage>
+    <Class classname="BrokenNullCheck" primary="true">
+      <SourceLine classname="BrokenNullCheck" start="2" end="4" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java">
+        <Message>At BrokenNullCheck.java:[lines 2-4]</Message>
+      </SourceLine>
+      <Message>In class BrokenNullCheck</Message>
+    </Class>
+    <Method classname="BrokenNullCheck" name="hasText" signature="(Ljava/lang/String;)Z" isStatic="false" primary="true">
+      <SourceLine classname="BrokenNullCheck" start="4" end="4" startBytecode="0" endBytecode="52" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java"/>
+      <Message>In method BrokenNullCheck.hasText(String)</Message>
+    </Method>
+    <LocalVariable name="?" register="1" pc="4" role="LOCAL_VARIABLE_VALUE_OF">
+      <Message>Value loaded from ?</Message>
+    </LocalVariable>
+    <SourceLine classname="BrokenNullCheck" primary="true" start="4" end="4" startBytecode="5" endBytecode="5" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java" role="SOURCE_LINE_DEREF">
+      <Message>Dereferenced at BrokenNullCheck.java:[line 4]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="NP_LOAD_OF_KNOWN_NULL_VALUE" priority="3" rank="19" abbrev="NP" category="STYLE" instanceHash="2019ebae506b15b56ee7fa21a38f7387" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="476">
+    <ShortMessage>Load of known null value</ShortMessage>
+    <LongMessage>Load of known null value in BrokenNullCheck.hasText(String)</LongMessage>
+    <Class classname="BrokenNullCheck" primary="true">
+      <SourceLine classname="BrokenNullCheck" start="2" end="4" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java">
+        <Message>At BrokenNullCheck.java:[lines 2-4]</Message>
+      </SourceLine>
+      <Message>In class BrokenNullCheck</Message>
+    </Class>
+    <Method classname="BrokenNullCheck" name="hasText" signature="(Ljava/lang/String;)Z" isStatic="false" primary="true">
+      <SourceLine classname="BrokenNullCheck" start="4" end="4" startBytecode="0" endBytecode="8" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java"/>
+      <Message>In method BrokenNullCheck.hasText(String)</Message>
+    </Method>
+    <LocalVariable name="?" register="1" pc="1" role="LOCAL_VARIABLE_VALUE_OF">
+      <Message>Value loaded from ?</Message>
+    </LocalVariable>
+    <SourceLine classname="BrokenNullCheck" primary="true" start="4" end="4" startBytecode="4" endBytecode="4" sourcefile="BrokenNullCheck.java" sourcepath="BrokenNullCheck.java">
+      <Message>At BrokenNullCheck.java:[line 4]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EC_NULL_ARG" priority="2" rank="9" abbrev="EC" category="CORRECTNESS" instanceHash="a0daf1aaa5e115304e3ebf0b191aa2a" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="570">
+    <ShortMessage>Call to equals(null)</ShortMessage>
+    <LongMessage>Call to equals(null) in EqualsNull.check(String)</LongMessage>
+    <Class classname="EqualsNull" primary="true">
+      <SourceLine classname="EqualsNull" start="2" end="4" sourcefile="EqualsNull.java" sourcepath="EqualsNull.java">
+        <Message>At EqualsNull.java:[lines 2-4]</Message>
+      </SourceLine>
+      <Message>In class EqualsNull</Message>
+    </Class>
+    <Method classname="EqualsNull" name="check" signature="(Ljava/lang/String;)Z" isStatic="false" primary="true">
+      <SourceLine classname="EqualsNull" start="4" end="4" startBytecode="0" endBytecode="3" sourcefile="EqualsNull.java" sourcepath="EqualsNull.java"/>
+      <Message>In method EqualsNull.check(String)</Message>
+    </Method>
+    <SourceLine classname="EqualsNull" primary="true" start="4" end="4" startBytecode="2" endBytecode="2" sourcefile="EqualsNull.java" sourcepath="EqualsNull.java">
+      <Message>At EqualsNull.java:[line 4]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER" priority="1" rank="6" abbrev="FE" category="CORRECTNESS" instanceHash="797826380f9a9c943d3d1684eeb8447e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="570">
+    <ShortMessage>Doomed test for equality to NaN</ShortMessage>
+    <LongMessage>Doomed test for equality to NaN in NanEquality.isNaN(double)</LongMessage>
+    <Class classname="NanEquality" primary="true">
+      <SourceLine classname="NanEquality" start="2" end="4" sourcefile="NanEquality.java" sourcepath="NanEquality.java">
+        <Message>At NanEquality.java:[lines 2-4]</Message>
+      </SourceLine>
+      <Message>In class NanEquality</Message>
+    </Class>
+    <Method classname="NanEquality" name="isNaN" signature="(D)Z" isStatic="false" primary="true">
+      <SourceLine classname="NanEquality" start="4" end="4" startBytecode="0" endBytecode="48" sourcefile="NanEquality.java" sourcepath="NanEquality.java"/>
+      <Message>In method NanEquality.isNaN(double)</Message>
+    </Method>
+    <SourceLine classname="NanEquality" primary="true" start="4" end="4" startBytecode="4" endBytecode="4" sourcefile="NanEquality.java" sourcepath="NanEquality.java">
+      <Message>At NanEquality.java:[line 4]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="URF_UNREAD_FIELD" priority="2" rank="18" abbrev="UrF" category="PERFORMANCE" instanceHash="c94bac38adf6b74d84475368b63453ba" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="563">
+    <ShortMessage>Unread field</ShortMessage>
+    <LongMessage>Unread field: UnusedField.counter</LongMessage>
+    <Class classname="UnusedField" primary="true">
+      <SourceLine classname="UnusedField" start="2" end="7" sourcefile="UnusedField.java" sourcepath="UnusedField.java">
+        <Message>At UnusedField.java:[lines 2-7]</Message>
+      </SourceLine>
+      <Message>In class UnusedField</Message>
+    </Class>
+    <Field classname="UnusedField" name="counter" signature="I" isStatic="false" primary="true">
+      <SourceLine classname="UnusedField" sourcefile="UnusedField.java" sourcepath="UnusedField.java">
+        <Message>In UnusedField.java</Message>
+      </SourceLine>
+      <Message>Field UnusedField.counter</Message>
+    </Field>
+    <SourceLine classname="UnusedField" primary="true" start="3" end="3" startBytecode="6" endBytecode="6" sourcefile="UnusedField.java" sourcepath="UnusedField.java">
+      <Message>At UnusedField.java:[line 3]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="CORRECTNESS">
+    <Description>Correctness</Description>
+  </BugCategory>
+  <BugCategory category="PERFORMANCE">
+    <Description>Performance</Description>
+  </BugCategory>
+  <BugCategory category="STYLE">
+    <Description>Dodgy code</Description>
+  </BugCategory>
+  <BugPattern type="NP_ALWAYS_NULL" abbrev="NP" category="CORRECTNESS">
+    <ShortDescription>Null pointer dereference</ShortDescription>
+    <Details><![CDATA[
+
+<p> A null pointer is dereferenced here.&nbsp; This will lead to a
+<code>NullPointerException</code> when the code is executed.</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="NP_LOAD_OF_KNOWN_NULL_VALUE" abbrev="NP" category="STYLE">
+    <ShortDescription>Load of known null value</ShortDescription>
+    <Details><![CDATA[
+
+  <p> The variable referenced at this point is known to be null due to an earlier
+   check against null. Although this is valid, it might be a mistake (perhaps you
+intended to refer to a different variable, or perhaps the earlier check to see if the
+variable is null should have been a check to see if it was non-null).
+</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="EC_NULL_ARG" abbrev="EC" category="CORRECTNESS" cweid="570">
+    <ShortDescription>Call to equals(null)</ShortDescription>
+    <Details><![CDATA[
+
+<p> This method calls equals(Object), passing a null value as
+the argument. According to the contract of the equals() method,
+this call should always return <code>false</code>.</p>
+<p>See <a href="https://cwe.mitre.org/data/definitions/570.html">CWE-570: Expression is Always False</a>.
+</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="URF_UNREAD_FIELD" abbrev="UrF" category="PERFORMANCE" cweid="563">
+    <ShortDescription>Unread field</ShortDescription>
+    <Details><![CDATA[
+
+  <p> This field is never read.&nbsp; Consider removing it from the class.</p>
+  <p>See <a href="https://cwe.mitre.org/data/definitions/563.html">CWE-563: Assignment to Variable without Use</a>.
+</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="FE_TEST_IF_EQUAL_TO_NOT_A_NUMBER" abbrev="FE" category="CORRECTNESS" cweid="570">
+    <ShortDescription>Doomed test for equality to NaN</ShortDescription>
+    <Details><![CDATA[
+   
+    <p>
+    This code checks to see if a floating point value is equal to the special
+    Not A Number value (e.g., <code>if (x == Double.NaN)</code>). However,
+    because of the special semantics of <code>NaN</code>, no value
+    is equal to <code>Nan</code>, including <code>NaN</code>. Thus,
+    <code>x == Double.NaN</code> always evaluates to false.
+
+    To check to see if a value contained in <code>x</code>
+    is the special Not A Number value, use
+    <code>Double.isNaN(x)</code> (or <code>Float.isNaN(x)</code> if
+    <code>x</code> is floating point precision).
+    </p>
+    <p>See <a href="https://cwe.mitre.org/data/definitions/570.html">CWE-570: Expression is Always False</a>.
+    </p>
+    
+     ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="NP" cweid="476">
+    <Description>Null pointer dereference</Description>
+  </BugCode>
+  <BugCode abbrev="UrF">
+    <Description>Unread field</Description>
+  </BugCode>
+  <BugCode abbrev="EC">
+    <Description>Comparing incompatible types for equality</Description>
+  </BugCode>
+  <BugCode abbrev="FE">
+    <Description>Test for floating point equality</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Wed, 16 Dec 2026 19:07:24 +0300" total_classes="6" referenced_classes="25" total_bugs="5" total_size="39" num_packages="1" java_version="27.0.1.1" vm_version="27.0.1.1" cpu_seconds="2.43" clock_seconds="0.57" peak_mbytes="154.10" alloc_mbytes="768.00" gc_seconds="0.01" priority_3="1" priority_2="2" priority_1="2">
+    <FileStats path="BrokenNullCheck.java" bugCount="2" size="5" bugHash="f14c75b940fa69656b0a8658f783aaf3"/>
+    <FileStats path="Clean.java" bugCount="0" size="8"/>
+    <FileStats path="EmptyCatch.java" bugCount="0" size="8"/>
+    <FileStats path="EqualsNull.java" bugCount="1" size="5" bugHash="adfd6f4211f142e9bb3bbcfdb6046e9d"/>
+    <FileStats path="NanEquality.java" bugCount="1" size="5" bugHash="8ef6671bd03cacce3c449074be840ca6"/>
+    <FileStats path="UnusedField.java" bugCount="1" size="8" bugHash="7cfd026cb81314cd7863e96452001f32"/>
+    <PackageStats package="" total_bugs="5" total_types="6" total_size="39" priority_3="1" priority_2="2" priority_1="2">
+      <ClassStats class="BrokenNullCheck" sourceFile="BrokenNullCheck.java" interface="false" size="5" bugs="2" priority_3="1" priority_1="1"/>
+      <ClassStats class="Clean" sourceFile="Clean.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="EmptyCatch" sourceFile="EmptyCatch.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="EqualsNull" sourceFile="EqualsNull.java" interface="false" size="5" bugs="1" priority_2="1"/>
+      <ClassStats class="NanEquality" sourceFile="NanEquality.java" interface="false" size="5" bugs="1" priority_1="1"/>
+      <ClassStats class="UnusedField" sourceFile="UnusedField.java" interface="false" size="8" bugs="1" priority_2="1"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="102" invocations="461" avgMicrosecondsPerInvocation="222" maxMicrosecondsPerInvocation="6325" standardDeviationMicrosecondsPerInvocation="541"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="40" invocations="464" avgMicrosecondsPerInvocation="87" maxMicrosecondsPerInvocation="1319" standardDeviationMicrosecondsPerInvocation="157"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="28" invocations="25" avgMicrosecondsPerInvocation="1154" maxMicrosecondsPerInvocation="7236" standardDeviationMicrosecondsPerInvocation="1835"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="23" invocations="91" avgMicrosecondsPerInvocation="253" maxMicrosecondsPerInvocation="1410" standardDeviationMicrosecondsPerInvocation="321"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="21" invocations="25" avgMicrosecondsPerInvocation="859" maxMicrosecondsPerInvocation="6684" standardDeviationMicrosecondsPerInvocation="1654"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="18" invocations="421" avgMicrosecondsPerInvocation="43" maxMicrosecondsPerInvocation="4788" standardDeviationMicrosecondsPerInvocation="246"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="17" invocations="49" avgMicrosecondsPerInvocation="360" maxMicrosecondsPerInvocation="7788" standardDeviationMicrosecondsPerInvocation="1156"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="16" invocations="25" avgMicrosecondsPerInvocation="646" maxMicrosecondsPerInvocation="5338" standardDeviationMicrosecondsPerInvocation="1430"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

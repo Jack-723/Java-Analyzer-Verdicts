@@ -1,5 +1,5 @@
 /** Fixture: NaN compared using an equality operator. */
-public class NaNEquality {
+public class NanEquality {
   boolean isNaN(double value) {
     return value == Double.NaN;
   }
