@@ -2,7 +2,8 @@
 # /v1/models endpoints on 21 December 2026. D-018.
 
 settings:
-  temperature: 0
+  # All four models reject an explicit temperature. Verified 21 Dec 2026.
+  temperature: provider_default
   max_output_tokens: 2048
   samples_per_task: 1
 

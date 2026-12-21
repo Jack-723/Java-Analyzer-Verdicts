@@ -229,3 +229,36 @@ the harness records the model field returned in every API response
 alongside the generated code, so the serving version is captured per
 call and a change can be detected in the data rather than passing
 unnoticed.
+
+Amended 21 December 2026, after the setting was tested rather than
+assumed. Temperature 0 is not available on any of the four models and
+the clause above requiring it is withdrawn. Anthropic returns
+`temperature is deprecated for this model` for both `claude-opus-5-5`
+and `claude-haiku-5-5`, and OpenAI returns `temperature does not support
+0 with this model, only the default (1) value is supported` for both
+`gpt-6-astra` and `gpt-6-luna`. The request is rejected outright rather
+than silently ignored, so the setting cannot be applied by any of the
+four. Generation therefore runs at each provider's default sampling and
+the harness sends no temperature parameter at all.
+
+The remaining settings are unchanged and are applied identically to all
+four: one sample per task, a maximum of 2048 output tokens, and the same
+prompt text for a given task. What can no longer be claimed is that the
+four are held at the same sampling temperature, because neither provider
+discloses the default its models run at and the two defaults need not
+match. The parameter is simply absent from every request, which is the
+only form of uniformity available.
+
+The cost accepted is that generation is not reproducible. Re-running the
+harness on the same tasks will not return the same 2,000 classes, and
+one sample per task is a draw from the model's output distribution
+rather than a single settled answer. This does not affect either
+research question, both of which compare analysers over a corpus that is
+fixed once generated rather than requiring the corpus to be regenerable.
+The mitigation is that the corpus is archived rather than reconstructed:
+the harness writes every raw API response, with the model identifier the
+provider returned and the token usage, to
+`generated/<model>/responses.jsonl`, and that file is committed alongside
+the generated `.java` files. The exact code on which every verdict was
+produced is therefore recoverable from the repository even though it
+cannot be generated again.
