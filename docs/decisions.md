@@ -89,6 +89,32 @@ constraint and the source path. The harness reads that file and never
 touches the corpus again, so the corpus is an input to extraction rather
 than a dependency of the pipeline.
 
+Amended 21 December 2026, after reading the extracted file rather than a
+single example. The prompt is `methodSignatures.txt` alone, not that
+file together with `task.txt`. Every one of the 556 extracted signature
+strings contains the full problem description and the language line
+verbatim, and none contains the Problem Id line, so sending both files
+would repeat the problem statement twice in every prompt while adding
+only the UUID, which the harness already stores as a field. The
+substance of this decision is unchanged: the prompt is ScenEval's own
+text, carrying its own signature constraint, rather than a prompt
+composed for this study.
+
+Two properties of that text are recorded here. First, the corpus stores
+line breaks as the two literal characters backslash and n rather than as
+newlines. The harness converts them to real newlines when building the
+prompt, which changes presentation and no wording; the stored data file
+in `data/sceneval-tasks.jsonl` is left exactly as the corpus has it, so
+the departure lives in one line of harness code and remains visible.
+Second, the prompts are not uniform: 145 of the 556 end with "Avoid
+using Solution as the class name" and the remaining 411 do not. This is
+a property of ScenEval as published and is left in place. It cannot
+affect either research question, because all four models receive the
+identical prompt for a given task, so the instruction is constant within
+a task and varies only between tasks. Where it appears it is compatible
+with D-016, which mandates `Task<NNNN>` and therefore already excludes
+the name the corpus warns against.
+
 **D-016** Generated classes carry a fixed synthetic name
 Every generated class is named `Task<NNNN>`, zero-padded to four digits
 and keyed to the task's position in the frozen task list, and is written
