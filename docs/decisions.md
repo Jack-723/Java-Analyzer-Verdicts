@@ -31,3 +31,110 @@ Two consequences are accepted rather than corrected. Every finding under this co
 **D-013** SonarQube project state, result retrieval and scan completion. SonarQube differs structurally from the other three analysers: PMD, Checkstyle and SpotBugs are stateless command-line tools that read files and write a report, whereas SonarQube is a server with a database that treats each scan submitted under a project key as the next version of the same project. Three rules follow, each verified against output rather than inferred from documentation. First, a single project key is reused for the whole corpus and the scanner is pointed at one class per scan, rather than creating 2,000 projects or deleting the project between scans. This is safe because SonarQube closes issues belonging to files that are absent from the current scan: verified on 16 December 2026 by scanning only EqualsNull.java while NanEquality.java remained untouched on disk, after which the issue on NanEquality.java was returned with status CLOSED and resolution FIXED. Second, the parser keeps only issues whose issueStatus is OPEN. The api/issues/search endpoint returns closed issues from earlier scans unless filtered, and an unfiltered read was the reason a finding from a deleted file initially appeared in the 16 December results. The raw JSON is stored unfiltered under fixtures/runs/ so that the cleanup is auditable rather than assumed. Third, the harness polls api/ce/task until the task status is SUCCESS before fetching issues. The scanner process exiting means only that the analysis report was uploaded, not that the server has processed it, so an immediate read returns the state from the previous scan. This failure is silent and would otherwise return a plausible but wrong verdict for every class in the corpus. A single-file scan completed in 2.8 seconds on the study machine, which puts the SonarQube portion of a 2,000-class run at roughly two hours.
 
 **D-014** Findings are counted as emitted and are not deduplicated. A single defect can produce more than one finding from the same analyser. Observed in fixtures/runs/2026-12-16/spotbugs.xml, where the one deliberate defect in BrokenNullCheck.java produces both NP_ALWAYS_NULL, in CORRECTNESS at rank 5, and NP_LOAD_OF_KNOWN_NULL_VALUE, in STYLE at rank 19, while PMD reports the same defect once as BrokenNullCheck at priority 2. No deduplication is applied. The decision cannot affect the study's measure, because a verdict is determined by the worst finding on a class and a duplicate cannot change a maximum. Deduplicating would instead require asserting that two findings constitute one defect, which no analyser reports and which the messages here contradict, since one describes the load of a known null value and the other the dereference of a value that is always null. The consequence accepted is that raw finding counts are not comparable between analysers, because they partly reflect how finely each tool divides its detectors rather than how much each tool found. Finding counts are therefore reported descriptively and are never used as a result.
+
+**D-015** The prompt is ScenEval's problem statement plus its signature constraint
+Each model receives the contents of the task's `task.txt`, which is the
+problem statement, together with the contents of its
+`methodSignatures.txt`, which constrains the interface. The second file
+reads as a prompt already. For task
+`06fbfa2d-561e-4aad-91cf-877ca0289352` it says "Only use the method
+signatures public String mAndTstring(String, String), public static void
+main(String[]) to generate code for the Problem Description: ...". The
+paraphrases that make up most of the corpus are not used.
+
+A task in this study is an original ScenEval problem, identified by its
+UUID, not by the `Test<N>` directory that contains it. A `Test<N>`
+directory holds one original and a set of paraphrases of it, which were
+the subject of the original paper and are irrelevant here. The original
+is identifiable by the presence of `NumberOfParaphrases.txt` in its
+directory; a paraphrase carries `distanceFromOriginalTask.txt` instead.
+Verified on 19 December 2026 against `Raw Data/Codex/BLEU`, which holds
+900 `Test<N>` directories containing 9,273 UUID directories between them,
+of which 782 are originals and 8,356 are paraphrases.
+
+The alternative considered was sending the problem statement alone and
+letting each model decide what to build. It was rejected because code
+volume would then vary by model for reasons unrelated to code quality. A
+model that answers a task with three helper methods has written more
+lines for an analyser to object to than one that answers it with a single
+method. The first research question is unaffected, since disagreement is
+measured within one class, but the second one is not: a model ranking
+built on uncontrolled code volume is partly a ranking of verbosity.
+
+The deciding argument is the one already made in D-007, D-009 and D-011.
+`methodSignatures.txt` is part of ScenEval as published, so using it is
+using the benchmark as its authors released it. Composing an original
+prompt instead would introduce a researcher degree of freedom at the one
+point that shapes the entire corpus.
+
+Cost accepted: developers do not normally hand a model a mandated method
+signature, so these results describe constrained generation rather than
+free-form generation. This is stated as a limitation rather than
+corrected.
+
+Second cost, a property of the dataset. Of the 9,273 UUID directories in
+`Raw Data/Codex/BLEU`, 9,270 contain `task.txt` but only 7,945 contain
+`methodSignatures.txt`. Extraction on 19 December 2026 produced 556
+usable tasks from the 782 originals, with 34 directories unreadable at
+the filesystem level and the remainder missing one of the two files. The
+usable pool is therefore smaller than the published corpus and the
+difference is reported. Extending the scan to `Raw Data/Codex/ChrF` added
+no new tasks, confirming that the ten metric directories hold the same
+set of original problems and differ only in their paraphrases. 556
+exceeds the 500 the design requires.
+
+The extracted prompts are stored in `data/sceneval-tasks.jsonl`, one JSON
+object per line, carrying the UUID, the problem statement, the signature
+constraint and the source path. The harness reads that file and never
+touches the corpus again, so the corpus is an input to extraction rather
+than a dependency of the pipeline.
+
+**D-016** Generated classes carry a fixed synthetic name
+Every generated class is named `Task<NNNN>`, zero-padded to four digits
+and keyed to the task's position in the frozen task list, and is written
+to `Task<NNNN>.java`. The name is given to all four models as part of the
+prompt, so the four classes generated for one task share it.
+
+This is necessary because D-015 does not settle it. `methodSignatures.txt`
+constrains the method signatures but says nothing about the class, and
+Java requires a public class to match its file name, so something has to
+supply it.
+
+Two alternatives were rejected. The first was to let each model choose
+and parse the name out of the response, which makes every file path
+depend on parsing LLM output correctly 2,000 times and reintroduces the
+confound D-015 exists to remove: if one model habitually writes
+`Solution` and another writes `StringManipulationHelperUtil`, part of the
+resulting Checkstyle ranking measures that habit. The second was to take
+the name from ScenEval's own reference solution, rejected on coverage, as
+only 603 of the 900 `Test<N>` directories in `Raw Data/Codex/BLEU`
+contain `GivenSolution.java`.
+
+Cost accepted: class naming is not measured for any model in this study.
+The cost is small and was checked rather than assumed.
+`rulesets/checkstyle-capstone.xml` declares sixteen naming modules:
+`TypeName` twice, `GoogleMethodName`, `GoogleNonConstantFieldName`,
+`LocalVariableName`, `LocalFinalVariableName`, `ParameterName`,
+`CatchParameterName`, `LambdaParameterName`, `PatternVariableName`,
+`RecordComponentName`, `PackageName`, `ClassTypeParameterName`,
+`InterfaceTypeParameterName`, `MethodTypeParameterName`,
+`RecordTypeParameterName` and `AbbreviationAsWordInName`. Only the first
+`TypeName` instance governs class names, scoped to `CLASS_DEF` at line
+236. The rest fire on methods, fields, locals, parameters, type
+parameters and packages, all of which the model still chooses freely.
+`AbbreviationAsWordInName` at line 327 includes `CLASS_DEF` among its
+tokens and is therefore partly clipped as well.
+
+`Task0001` satisfies both. The `TypeName` instance at line 236 sets
+`format` to `^[A-Z][a-zA-Z0-9]*(?:[0-9](?:_[0-9]+)*)?$`, which it
+matches, and `AbbreviationAsWordInName` is configured with
+`allowedAbbreviationLength` of 0, which objects to runs of capitals and
+finds none. To be confirmed empirically by running Checkstyle over a
+trivial `Task0001.java` before the pilot rather than left on a reading of
+the configuration.
+
+Because the name is identical across all four models, it cannot bias the
+comparison between them. It removes the extraction of a class name from
+model output as a failure mode, though the related problem of a response
+containing several top-level classes or no public class remains and is
+settled separately.
