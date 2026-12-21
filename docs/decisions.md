@@ -138,3 +138,68 @@ comparison between them. It removes the extraction of a class name from
 model output as a failure mode, though the related problem of a response
 containing several top-level classes or no public class remains and is
 settled separately.
+
+**D-017** Java is extracted from a model response by a fixed mechanical
+rule. The harness applies one rule to all four models and runs it
+without human inspection. A response is searched for fenced code blocks
+opened with three backticks and the tag `java`. If exactly one is
+present, its contents are the candidate. If several are present, the
+candidate is the block containing the string `public class Task<NNNN>`
+for the task's assigned name; if no block contains it, or more than one
+does, the response is recorded as an extraction failure. If no
+`java`-tagged block is present, the whole response is the candidate only
+when its first non-blank line begins with `package`, `import`, `public
+class` or `class`; otherwise it is an extraction failure.
+
+The candidate is written to `Task<NNNN>.java` unaltered. The harness
+does not strip prose, repair syntax, add imports, or rename the class.
+Code that does not compile is caught by the compile gate rather than
+corrected, and a response whose public class is not named `Task<NNNN>`
+is recorded as a failure rather than renamed to match. The reason for a
+mechanical rule is that any cleanup the harness performs is a researcher
+intervention applied unevenly across models, since models fail in
+different ways, and a harness that repairs output measures the repairs
+as much as the code. Refusing to rename follows the same logic: D-016
+supplies the class name in the prompt, so a mismatch is a failure to
+follow the prompt, and silently correcting it would hide a real
+difference between models.
+
+Retries are limited to transport failures, meaning a network error or a
+5xx response from the provider, which are retried once. An extraction
+failure or a compile failure is never retried, because retrying until a
+model succeeds would measure the number of attempts allowed rather than
+the model.
+
+Cost accepted: some responses that a human would judge to contain usable
+code are discarded, and the discard rate will differ by model. This is
+reported rather than corrected. The harness records, per model, the
+count of transport failures, extraction failures, class-name mismatches
+and compile failures, and these counts are published alongside the
+verdict results. A task on which any of the four models fails is dropped
+for all four, so that every analysed task carries a complete set of four
+classes and the model comparison stays balanced. The consequence is that
+the usable task count is set by the worst-performing model, and the
+number of tasks generated must therefore exceed the number required.
+How far it must exceed it is measured by the pilot rather than assumed
+here.
+
+**D-018** Model identifiers and generation settings. The four models are
+`gpt-6-astra` and `gpt-6-luna` from OpenAI and `claude-opus-5-5` and
+`claude-haiku-5-5` from Anthropic, recorded in config/models.yaml and
+verified against each provider's /v1/models endpoint on 21 December
+2026. The pairing holds generation constant within each provider, one
+flagship and one efficient model from the same release family, so that
+the comparison within a provider isolates capability tier rather than
+mixing it with release date. Generation settings are temperature 0, one
+sample per task and a maximum of 2048 output tokens, applied identically
+to all four. Temperature 0 is used for reproducibility and is not a
+guarantee of identical output across calls, which is stated rather than
+assumed. The cost accepted is that none of the four identifiers is a
+dated snapshot. Both providers publish dated variants for older models,
+`claude-haiku-4-5-20251001` and `gpt-5.4-2026-03-05` among them, but no
+dated variant is offered for any of the four selected, so each is an
+alias the provider can repoint during the study. The mitigation is that
+the harness records the model field returned in every API response
+alongside the generated code, so the serving version is captured per
+call and a change can be detected in the data rather than passing
+unnoticed.

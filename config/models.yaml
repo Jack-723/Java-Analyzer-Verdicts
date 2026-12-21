@@ -1,0 +1,29 @@
+# Generation models and settings. Verified against both providers'
+# /v1/models endpoints on 21 December 2026. D-018.
+
+settings:
+  temperature: 0
+  max_output_tokens: 2048
+  samples_per_task: 1
+
+models:
+  - key: gpt-6-astra
+    api_id: "gpt-6-astra"
+    provider: openai
+    tier: flagship
+  - key: gpt-6-luna
+    api_id: "gpt-6-luna"
+    provider: openai
+    tier: efficient
+  - key: claude-opus-5-5
+    api_id: "claude-opus-5-5"
+    provider: anthropic
+    tier: flagship
+  - key: claude-haiku-5-5
+    api_id: "claude-haiku-5-5"
+    provider: anthropic
+    tier: efficient
+
+# None of the four is a dated snapshot, so all are aliases that the
+# provider can repoint. The harness records the model field returned by
+# each API response so the serving version is captured per call.
