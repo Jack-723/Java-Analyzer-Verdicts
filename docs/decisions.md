@@ -155,9 +155,12 @@ tokens and is therefore partly clipped as well.
 `format` to `^[A-Z][a-zA-Z0-9]*(?:[0-9](?:_[0-9]+)*)?$`, which it
 matches, and `AbbreviationAsWordInName` is configured with
 `allowedAbbreviationLength` of 0, which objects to runs of capitals and
-finds none. To be confirmed empirically by running Checkstyle over a
-trivial `Task0001.java` before the pilot rather than left on a reading of
-the configuration.
+finds none. Confirmed empirically on 22 December 2026.
+`fixtures/src/Clean.java`, which produces no Checkstyle findings, was
+copied with its class renamed to `Task0001` and run against
+`rulesets/checkstyle-capstone.xml`. The output contained no findings, so
+neither `TypeName` nor `AbbreviationAsWordInName` objects to the
+synthetic name.
 
 Because the name is identical across all four models, it cannot bias the
 comparison between them. It removes the extraction of a class name from
