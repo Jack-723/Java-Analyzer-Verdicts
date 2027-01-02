@@ -1,4 +1,5 @@
-# Analyser versions and invocation. All installed via Homebrew on macOS.
+# Analyser versions and invocation. PMD, Checkstyle and SpotBugs installed via Homebrew on macOS; 
+# SonarQube via Docker
 # Verified 4 December 2026.
 
 java:
@@ -27,4 +28,8 @@ sonarqube:
   mode: standard                # Standard Experience, not MQR (D-001)
   quality_profile: Sonar way core
   scanner_version: "8.5.0.16571"         
-  format: null                  # TODO: pending the 15 December run
+  # Not a report file. The scanner uploads to the server and the
+  # findings are retrieved from api/issues/search, which answers in
+  # JSON (D-013). The raw response is stored unfiltered.
+  format: json
+  issues_endpoint: "api/issues/search"
